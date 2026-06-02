@@ -1,6 +1,8 @@
+import { Link } from "@tanstack/react-router";
 import { Moon, Sun, Timer } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "#/components/ui/button.tsx";
+import { cn } from "#/lib/utils.ts";
 
 const THEME_KEY = "stopwatch.theme";
 
@@ -41,13 +43,36 @@ function ThemeToggle() {
   );
 }
 
+function NavLink({
+  to,
+  children,
+}: {
+  to: "/" | "/analytics";
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      to={to}
+      className="text-sm font-medium text-(--sea-ink-soft) transition-colors hover:text-(--sea-ink)"
+      activeProps={{
+        className: cn("text-(--sea-ink)"),
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
 export function AppHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-(--line) bg-(--header-bg) backdrop-blur-md">
-      <div className="page-wrap flex h-16 items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="page-wrap grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <Link
+          to="/"
+          className="flex min-w-0 items-center gap-3 justify-self-start"
+        >
           <span
-            className="grid size-8 place-items-center rounded-lg text-white shadow-md"
+            className="grid size-8 shrink-0 place-items-center rounded-lg text-white shadow-md"
             style={{
               background:
                 "linear-gradient(165deg, var(--lagoon-deep), var(--lagoon))",
@@ -56,17 +81,24 @@ export function AppHeader() {
           >
             <Timer className="size-4" />
           </span>
-          <div className="leading-tight">
-            <div className="display-title text-lg font-bold text-(--sea-ink)">
+          <div className="min-w-0 leading-tight">
+            <div className="display-title truncate text-lg font-bold text-(--sea-ink)">
               Stopwatch
             </div>
             <div className="text-[11px] text-(--sea-ink-soft)">
               Time tracking
             </div>
           </div>
-        </div>
+        </Link>
 
-        <ThemeToggle />
+        <nav className="hidden items-center gap-4 sm:flex">
+          <NavLink to="/">Track</NavLink>
+          <NavLink to="/analytics">Analysis</NavLink>
+        </nav>
+
+        <div className="justify-self-end">
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
